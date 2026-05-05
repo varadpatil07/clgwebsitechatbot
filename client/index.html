@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Website + Floating AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f2f5ee;
+        --ink: #112015;
+        --brand: #1f7a55;
+        --brand-dark: #0d5a3c;
+        --sun: #ffd06c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Sora, sans-serif;
+        color: var(--ink);
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 16% 20%, rgba(255, 208, 108, 0.65), transparent 27%),
+          radial-gradient(circle at 80% 78%, rgba(31, 122, 85, 0.2), transparent 38%),
+          linear-gradient(145deg, #eff6e8 0%, #f9f2e4 100%);
+      }
+
+      .hero {
+        width: min(980px, 92vw);
+        margin: 52px auto 120px;
+        padding: 36px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 20px 50px rgba(18, 44, 26, 0.1);
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: #e1f1dd;
+        color: #12563a;
+      }
+
+      h1 {
+        margin: 18px 0 10px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(30px, 5vw, 56px);
+        line-height: 1.04;
+      }
+
+      p {
+        max-width: 70ch;
+        line-height: 1.65;
+      }
+
+      .grid {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+      }
+
+      .tile {
+        border-radius: 14px;
+        padding: 14px;
+        background: #fff;
+        border: 1px solid #e4eadf;
+      }
+
+      .tile b {
+        color: #11452f;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .tile small {
+        display: block;
+        margin-top: 8px;
+        color: #2e4136;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 620px) {
+        .hero {
+          margin: 28px auto 96px;
+          padding: 24px;
+          border-radius: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="hero">
+      <span class="kicker">Live Campus Assistant</span>
+      <h1>Your College Website, Now With Real-Time AI Help</h1>
+      <p>
+        This page demonstrates a floating chatbot widget. The assistant answers from the latest website content and
+        can push instant update alerts when notices or pages change.
+      </p>
+
+      <section class="grid">
+        <article class="tile">
+          <b>Admissions</b>
+          <small>Students can ask about fees, eligibility, and scholarship details in plain language.</small>
+        </article>
+        <article class="tile">
+          <b>Exam Notices</b>
+          <small>The bot references recent pages, so exam and timetable questions stay current.</small>
+        </article>
+        <article class="tile">
+          <b>Live Updates</b>
+          <small>Whenever monitored pages change, users get update notifications inside the assistant.</small>
+        </article>
+        <article class="tile">
+          <b>24x7 Support</b>
+          <small>Floating launcher stays available at the bottom-right on desktop and mobile.</small>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      window.COLLEGE_BOT_CONFIG = {
+        apiBaseUrl: "http://localhost:4000",
+        title: "N.O.V.A. Campus AI",
+        greeting: "Hey! I am N.O.V.A. (Networked Omni-campus Virtual Assistant). Ask me about admissions, notices, courses, fees, and placements.",
+      };
+    </script>
+    <script src="./widget.js"></script>
+  </body>
+</html>
